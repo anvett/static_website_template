@@ -1,0 +1,1 @@
+// Configuración SEO global del sitio

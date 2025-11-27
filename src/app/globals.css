@@ -1,0 +1,236 @@
+/* ==========================================================
+   GLOBALS - CO Diagnostic by Osteosermed
+   Usa tokens definidos en tailwind.config.js (colores y naming)
+   No se estilizan tags nativos como <a>, usarás <Link />
+   ========================================================== */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Fuentes (no se aplican globalmente, se usan como utilidades) ===== */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@400;500;700&family=Lato:wght@300;400;700&display=swap');
+
+/* ===== Utilidades de tipografía (aplícalas por clase) ===== */
+.font-body {
+  font-family: 'Lato', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif;
+}
+
+.font-title {
+  font-family: 'Baloo Chettan 2', cursive;
+}
+
+/* ===== Reseteo mínimo y comportamiento general ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ==========================================================
+   COMPONENTES UTILITARIOS (usar como clases)
+   ========================================================== */
+
+/* --- Botones (usa <Link> con estas clases) --- */
+.btn-primary {
+  @apply bg-primary text-light font-semibold rounded-2xl transition duration-300 ease-in-out;
+}
+.btn-primary:hover {
+  @apply bg-primary-light;
+}
+
+.btn-secondary {
+  @apply bg-secondary text-light font-semibold rounded-2xl transition duration-300 ease-in-out;
+}
+.btn-secondary:hover {
+  @apply opacity-90;
+}
+
+/* Variantes de borde/ghost según tu token set */
+.btn-outline-primary {
+  @apply border border-primary text-primary rounded-2xl transition duration-300 ease-in-out;
+}
+.btn-outline-primary:hover {
+  @apply bg-primary text-light;
+}
+
+.btn-ghost-dark {
+  @apply bg-transparent text-dark rounded-2xl transition duration-300 ease-in-out;
+}
+.btn-ghost-dark:hover {
+  @apply bg-dark-light text-light;
+}
+
+.btn-main {
+    @apply inline-flex items-center justify-center 
+           font-semibold 
+           rounded-custom-20
+           px-6 py-3
+           text-size-1
+           transition-all duration-300
+           whitespace-nowrap
+           select-none;
+  }
+
+  /* Responsive opcional */
+  @screen md {
+    .btn-main {
+      @apply px-8 py-4 text-size-2;
+    }
+  }
+
+/* --- Tarjetas / contenedores --- */
+.card {
+  @apply bg-light text-dark rounded-2xl shadow-md;
+}
+.card-dark {
+  @apply bg-dark text-light rounded-2xl shadow-md;
+}
+
+/* --- Secciones (sin tamaños ni paddings forzados) --- */
+.section-light {
+  @apply bg-light text-dark;
+}
+.section-dark {
+  @apply bg-dark text-light;
+}
+
+/* --- Títulos y subtítulos (sin tamaños por defecto) --- */
+.section-title {
+  @apply font-title text-primary;
+}
+.section-subtitle {
+  @apply text-dark/80;
+}
+
+/* --- Nav y Footer --- */
+.navbar-blur {
+  @apply backdrop-blur-md bg-light/80 border-b border-accent/50;
+}
+.navbar-dark {
+  @apply bg-dark text-light border-b border-dark-light;
+}
+.footer {
+  @apply bg-dark text-light;
+}
+
+/* --- Links via <Link className="..."> --- */
+.link-primary {
+  @apply text-primary text-size-1 sm:text-size-2 transition-colors duration-300;
+}
+.link-primary:hover {
+  @apply text-secondary;
+}
+.link-light {
+  @apply text-light transition-colors duration-300;
+}
+.link-light:hover {
+  @apply text-secondary;
+}
+
+/* --- Imágenes utilitarias --- */
+.img-rounded {
+  @apply rounded-2xl;
+}
+.shadow-soft {
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+/* ==========================================================
+   GRADIENTES (usando tus tokens de color)
+   ========================================================== */
+.bg-gradient-primary {
+  @apply bg-gradient-to-r from-primary via-primary-light to-secondary;
+}
+.bg-gradient-secondary {
+  @apply bg-gradient-to-tl from-secondary to-primary;
+}
+.bg-gradient-light {
+  @apply bg-gradient-to-b from-light to-accent;
+}
+
+/* ==========================================================
+   ACCESIBILIDAD / FOCUS (aplícalo a elementos interactivos)
+   ========================================================== */
+.focus-ring {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* ==========================================================
+   BADGES / LABELS
+   ========================================================== */
+.badge-primary {
+  @apply inline-flex items-center justify-center rounded-full bg-primary text-light;
+}
+.badge-secondary {
+  @apply inline-flex items-center justify-center rounded-full bg-secondary text-light;
+}
+
+/* ==========================================================
+   UTILES DE ESTADO
+   ========================================================== */
+.muted {
+  @apply opacity-70;
+}
+
+/* ==========================================================
+GRADIENTES (usando tus tokens de color)
+   ========================================================== */
+
+/* ============================================================
+   1) Azul corporativo → Verde corporativo
+   ============================================================ */
+.bg-gradient-co-1 {
+  @apply bg-gradient-to-r from-primary to-secondary;
+}
+
+/* ============================================================
+   2) Verde corporativo → Azul claro corporativo
+   ============================================================ */
+.bg-gradient-co-2 {
+  @apply bg-gradient-to-b from-secondary to-primary-light;
+}
+
+/* ============================================================
+   3) Azul oscuro → Azul claro
+   ============================================================ */
+.bg-gradient-co-3 {
+  @apply bg-gradient-to-t from-primary to-primary-light;
+}
+
+/* ============================================================
+   3) Blanco  → Gris
+   ============================================================ */
+.bg-gradient-co-7 {
+  @apply bg-gradient-to-r from-light via-light/50 to-primary-light/50;
+}
+
+.bg-gradient-co-8 {
+  @apply bg-gradient-to-r from-primary-light/50 via-light/50 to-light;
+}
+
+.bg-gradient-co-9 {
+  @apply bg-gradient-to-r from-primary-light/50 via-light/50 to-primary-light/50;
+}
+
+
+/* ============================================================
+   4) Azul → Verde → Azul
+   ============================================================ */
+.bg-gradient-co-4 {
+  @apply bg-gradient-to-t from-primary via-secondary to-primary;
+}
+
+/* ============================================================
+   5) Azul oscuro → Verde → Azul claro
+   ============================================================ */
+.bg-gradient-co-5 {
+  @apply bg-gradient-to-tr from-primary-dark via-secondary to-primary-light;
+}
+
+/* ============================================================
+   6) Verde → Blanco → Azul
+   (ideal para fondos institucionales suaves)
+   ============================================================ */
+.bg-gradient-co-6 {
+  @apply bg-gradient-to-tl from-secondary via-light to-primary;
+}
